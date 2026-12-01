@@ -1,5 +1,7 @@
 # Launcher for ATS Mini
 
+![Launcher running on an ATS Mini](boards/ats-mini/launcher-ats-mini.jpeg)
+
 This is a fork of [bmorcelli/Launcher](https://github.com/bmorcelli/Launcher),
 maintained for one board only: the ATS Mini handheld radio (ESP32-S3, 16 MB
 flash, 8 MB PSRAM). Everything here outside `boards/ats-mini` is upstream
