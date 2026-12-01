@@ -51,14 +51,22 @@ installed firmware boots with a formattable filesystem.
 
 ## Flashing
 
-Flash the merged binary at address `0x0` with ESPFlash (or esptool):
+### Instalação no ATS Mini
 
-`esptool.py --chip esp32s3 --port /dev/ttyUSB0 --baud 460800 write_flash 0x0 Launcher-ats-mini.bin`
+1. Baixe **`Launcher-ats-mini.bin`** na [release mais recente](https://github.com/wendells01/Launcher/releases/latest). É uma imagem completa, pronta para gravar no endereço **`0x0`**.
+2. Faça backup dos dados importantes do rádio. A primeira instalação grava o bootloader e a tabela de partições e pode tornar os firmwares e dados existentes inacessíveis ou sobrescrevê-los.
+3. Conecte o ATS Mini ao computador com um cabo USB de dados. Se a porta não for detectada, entre no modo de gravação usando BOOT e RESET. Alguns aparelhos não têm esses botões acessíveis; consulte as [instruções de gravação do ATS Mini](https://esp32-si4732.github.io/ats-mini/flash.html) para sua placa.
+4. Grave o arquivo em **`0x0`**, com flash **DIO, 40 MHz**. Por exemplo, com Python e esptool 5:
 
-Use DIO flash mode at 40 MHz. QIO at 80 MHz hangs the loader on this
-board. Download the binary from
-[Releases](https://github.com/wendells01/Launcher/releases) (semver tags,
-`v0.1.0` through `v1.0.0`).
+   ```sh
+   python -m pip install esptool
+   python -m esptool --chip esp32s3 --port /dev/ttyUSB0 --baud 460800 write-flash --flash-mode dio --flash-freq 40m 0x0 Launcher-ats-mini.bin
+   ```
+
+   Execute o comando na pasta do arquivo e substitua `/dev/ttyUSB0` pela porta do seu rádio, como `COM3` no Windows ou `/dev/ttyACM0` no Linux. Em outro gravador, selecione o mesmo arquivo, endereço e modo; não é necessário apagar toda a flash.
+5. Reinicie o rádio. No Launcher, conecte ao Wi-Fi e abra **OTA** para escolher e instalar um firmware do [Hub ATS Mini](https://github.com/wendells01/ats-mini-hub). Clique no encoder para selecionar e segure para voltar.
+
+O arquivo completo é gravado em `0x0`, não em `0x10000`. Mantenha o backup até confirmar que o rádio e os firmwares desejados funcionam.
 
 ## Dev workflow
 
